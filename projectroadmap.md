@@ -8,7 +8,11 @@
 
 **How this applies to my project:** I plan to scan files already in the Mods folder and group them by content. The player will see the groups and decide which files to move. I plan to record both the original and quarantine paths so the player can restore a copy later.
 
-**Source review and run attempt:** Pending my own review and test. The reference app documents Windows and Python 3.10+ as requirements. After my attempt, I will record which source files I read, the command I tried, what happened, and what I learned about using the approach in my project.
+**Source review and run attempt:** The two files I focused on for this review were dedupe.py and installer.py. The first file uses SHA-256 to compare what’s inside each mod file, and the second uses that result to skip copies of mods that were already installed.
+
+With help from ChatGPT, I checked how the duplicate detection works using three sample files. Two had the same contents but different names, and the third had different contents. The two copies matched, and the third file came back with a different result. ChatGPT also tried starting the full app with python -m sims_mod_manager.main, but it stopped because PySide6 was missing in the test environment. The duplicate-checking function ran on its own.
+
+I want to use the same idea in my project to scan files players already have in their Mods folder. My app will show where each copy is saved so the player can choose which one to keep and move the extras to a folder where they can restore them later.
 
 ## Next sprint
 
