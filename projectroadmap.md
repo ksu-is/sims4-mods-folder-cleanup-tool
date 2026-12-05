@@ -10,7 +10,9 @@
 
 **Source review and run attempt:** The two files I focused on for this review were dedupe.py and installer.py. The first file uses SHA-256 to compare what’s inside each mod file, and the second uses that result to skip copies of mods that were already installed.
 
-With help from ChatGPT, I checked how the duplicate detection works using three sample files. Two had the same contents but different names, and the third had different contents. The two copies matched, and the third file came back with a different result. ChatGPT also tried starting the full app with python -m sims_mod_manager.main, but it stopped because PySide6 was missing in the test environment. The duplicate-checking function ran on its own.
+I cloned the reference project and tried to open it on my Mac using python3 -m sims_mod_manager.main. The app stopped before opening and Terminal showed ModuleNotFoundError: No module named 'PySide6'.
+
+In a separate test, ChatGPT ran the duplicate-checking function on three sample files. Two files had the same contents but different names, and the third had different contents. The two copies matched, and the third file got a different result.
 
 I want to use the same idea in my project to scan files players already have in their Mods folder. My app will show where each copy is saved so the player can choose which one to keep and move the extras to a folder where they can restore them later.
 
