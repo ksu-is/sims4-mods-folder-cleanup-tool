@@ -1,3 +1,5 @@
+import hashlib
+from collections import defaultdict
 from pathlib import Path
 
 
@@ -17,7 +19,30 @@ def main():
 
     print(f"\nFound {len(mod_files)} mod file(s).")
     for path in mod_files:
-        print(path.resolve())
+        print(path.resolve(    files_by_size = defaultdict(list)
+    for path in mod_files:
+        files_by_size[path.stat().st_size].append(path)
+
+    duplicate_groups = []
+    for same_size_files in files_by_size.values():
+        if len(same_size_files) < 2:
+            continue
+
+        files_by_hash = defaultdict(list)
+        for path in same_size_files:
+            with path.open("rb") as mod_file:
+                file_hash = hashlib.file_digest(mod_file, "sha256").hexdigest()
+            files_by_hash[file_hash].append(path)
+
+        duplicate_groups.extend(
+            group for group in files_by_hash.values() if len(group) > 1
+        )
+
+    print(f"\nFound {len(duplicate_groups)} duplicate group(s).")
+    for number, group in enumerate(duplicate_groups, start=1):
+        print(f"\nDuplicate group {number}")
+        for path in group:
+            print(path.resolve())))
 
 
 if __name__ == "__main__":
