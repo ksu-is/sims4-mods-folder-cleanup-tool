@@ -19,7 +19,7 @@ I want to use the same idea in my project to scan files players already have in 
 ## Next sprint
 
 - [ ] **Amaiya Thornton** — Clone the reference repository, trace where it hashes and compares mod files, and record the result of a launch attempt.
-- [ ] **Amaiya Thornton** — Write a recursive scanner for `.package` and `.ts4script` files in a selected test folder.
+- [x] **Amaiya Thornton** — Write a recursive scanner for `.package` and `.ts4script` files in a selected test folder.
 - [ ] **Amaiya Thornton** — Group candidates by size and SHA-256 hash. Test renamed copies and files with the same name but different contents.
 - [ ] **Amaiya Thornton** — Display the full paths in each duplicate group and let the player select the copy to keep.
 - [ ] **Amaiya Thornton** — Move selected extras to a quarantine folder after confirmation, record their original paths, and test restoring without overwriting a file.
