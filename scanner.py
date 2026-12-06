@@ -4,8 +4,12 @@ from pathlib import Path
 
 
 def main():
-    folder = Path(input("Enter the folder path to scan: ").strip()).expanduser()
+    folder_text = input("Enter the folder path to scan: ").strip()
+    if not folder_text:
+        print("Please enter a folder path.")
+        return
 
+    folder = Path(folder_text).expanduser()
     if not folder.is_dir():
         print("That folder could not be found.")
         return
@@ -18,9 +22,9 @@ def main():
     )
 
     print(f"\nFound {len(mod_files)} mod file(s).")
+    files_by_size = defaultdict(list)
     for path in mod_files:
-        print(path.resolve(    files_by_size = defaultdict(list)
-    for path in mod_files:
+        print(path.resolve())
         files_by_size[path.stat().st_size].append(path)
 
     duplicate_groups = []
@@ -42,7 +46,7 @@ def main():
     for number, group in enumerate(duplicate_groups, start=1):
         print(f"\nDuplicate group {number}")
         for path in group:
-            print(path.resolve())))
+            print(path.resolve())
 
 
 if __name__ == "__main__":
