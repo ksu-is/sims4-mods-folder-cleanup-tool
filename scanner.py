@@ -42,7 +42,22 @@ def main():
             group for group in files_by_hash.values() if len(group) > 1
         )
 
-    print(f"\nFound {len(duplicate_groups)} duplicate group(s).")
+        print(f"\nFound {len(duplicate_groups)} duplicate group(s).")
+    for group_number, group in enumerate(duplicate_groups, start=1):
+        print(f"\nDuplicate group {group_number}")
+        for file_number, path in enumerate(group, start=1):
+            print(f"{file_number}. {path.resolve()}")
+
+        choices = {str(number): path for number, path in enumerate(group, start=1)}
+        while True:
+            choice = input("Enter the number of the copy to keep, or S to skip: ").strip()
+            if choice.lower() == "s":
+                print("Skipped this group.")
+                break
+            if choice in choices:
+                print(f"Selected to keep: {choices[choice].resolve()}")
+                break
+            print("Enter one of the listed numbers or S.")
     for number, group in enumerate(duplicate_groups, start=1):
         print(f"\nDuplicate group {number}")
         for path in group:
